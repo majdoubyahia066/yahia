@@ -1,9 +1,20 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+import FilmDetailsPage from './pages/FilmDetailsPage.jsx';
+import FilmsPage from './pages/FilmsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import { ROUTES } from './utils/routes.js';
+
 function App() {
   return (
-    <main className="container page">
-      <h1>MYfilm — gestion des films</h1>
-      <p>Projet en cours d’initialisation.</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Navigate to={ROUTES.films} replace />} />
+        <Route path={ROUTES.films} element={<FilmsPage />} />
+        <Route path={ROUTES.details} element={<FilmDetailsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
