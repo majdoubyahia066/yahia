@@ -1,3 +1,4 @@
+import AddFilmButton from '../components/AddFilmButton.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import FilmRow from '../components/FilmRow.jsx';
 import Loader from '../components/Loader.jsx';
@@ -30,7 +31,9 @@ function FilmsPage() {
       <PageHeader
         title="Gestion des films"
         subtitle={loading || error ? 'Données de l’API REST' : `${films.length} film(s) dans l’API`}
-      />
+      >
+        <AddFilmButton />
+      </PageHeader>
       {content}
     </div>
   );
