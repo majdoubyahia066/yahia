@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import EditFilmButton from '../components/EditFilmButton.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Icon from '../components/Icon.jsx';
 import Loader from '../components/Loader.jsx';
@@ -19,9 +20,14 @@ function FilmDetails({ id }) {
   if (loading) return <Loader label="Chargement du film…" />;
 
   if (error) {
+    const introuvable = error.status === 404;
     return (
       <div className="container page">
-        <ErrorMessage title="Impossible d’afficher ce film" error={error} onRetry={reload} />
+        <ErrorMessage
+          title={introuvable ? 'Film introuvable' : 'Impossible d’afficher ce film'}
+          error={error}
+          onRetry={introuvable ? undefined : reload}
+        />
       </div>
     );
   }
@@ -53,6 +59,9 @@ function FilmDetails({ id }) {
               </div>
             ))}
           </dl>
+          <div className="details__actions">
+            <EditFilmButton id={film.id} />
+          </div>
         </div>
       </article>
     </div>

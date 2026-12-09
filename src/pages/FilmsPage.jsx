@@ -1,4 +1,5 @@
 import AddFilmButton from '../components/AddFilmButton.jsx';
+import EditFilmButton from '../components/EditFilmButton.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import FilmRow from '../components/FilmRow.jsx';
 import Loader from '../components/Loader.jsx';
@@ -20,7 +21,9 @@ function FilmsPage() {
     content = (
       <ul className="film-list">
         {films.map((film) => (
-          <FilmRow key={film.id} film={film} />
+          <FilmRow key={film.id} film={film}>
+            <EditFilmButton id={film.id} className="btn btn--secondary btn--sm" />
+          </FilmRow>
         ))}
       </ul>
     );
