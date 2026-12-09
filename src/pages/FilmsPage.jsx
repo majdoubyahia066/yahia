@@ -1,4 +1,5 @@
 import AddFilmButton from '../components/AddFilmButton.jsx';
+import DeleteFilmButton from '../components/DeleteFilmButton.jsx';
 import EditFilmButton from '../components/EditFilmButton.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import FilmRow from '../components/FilmRow.jsx';
@@ -8,7 +9,11 @@ import { useFilms } from '../hooks/useFilms.js';
 import '../styles/films.css';
 
 function FilmsPage() {
-  const { films, loading, error, reload } = useFilms();
+  const { films, setFilms, loading, error, reload } = useFilms();
+
+  function retirerFilm(id) {
+    setFilms((liste) => liste.filter((film) => film.id !== id));
+  }
 
   let content;
   if (loading) {
@@ -23,6 +28,7 @@ function FilmsPage() {
         {films.map((film) => (
           <FilmRow key={film.id} film={film}>
             <EditFilmButton id={film.id} className="btn btn--secondary btn--sm" />
+            <DeleteFilmButton film={film} onDeleted={retirerFilm} className="btn btn--danger btn--sm" />
           </FilmRow>
         ))}
       </ul>

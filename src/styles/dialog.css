@@ -1,0 +1,82 @@
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.dialog[open] {
+  animation: dialog-in 200ms var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: rgba(5, 5, 15, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.dialog__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-3);
+  border-radius: 50%;
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.dialog__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dialog__message {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.dialog__error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.dialog__error .icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.dialog__actions .btn {
+  flex: 1 1 140px;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

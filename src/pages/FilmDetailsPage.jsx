@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import DeleteFilmButton from '../components/DeleteFilmButton.jsx';
 import EditFilmButton from '../components/EditFilmButton.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Icon from '../components/Icon.jsx';
@@ -15,6 +16,7 @@ function FilmDetailsPage() {
 }
 
 function FilmDetails({ id }) {
+  const navigate = useNavigate();
   const { film, loading, error, reload } = useFilm(id);
 
   if (loading) return <Loader label="Chargement du film…" />;
@@ -61,6 +63,7 @@ function FilmDetails({ id }) {
           </dl>
           <div className="details__actions">
             <EditFilmButton id={film.id} />
+            <DeleteFilmButton film={film} onDeleted={() => navigate(ROUTES.films)} />
           </div>
         </div>
       </article>
