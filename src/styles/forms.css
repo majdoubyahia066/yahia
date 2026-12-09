@@ -151,6 +151,24 @@ select.input option {
   padding-left: var(--space-5);
 }
 
+.form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3) var(--space-5);
+}
+
+.form__summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  color: var(--color-danger-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .form__actions {
   display: flex;
   flex-wrap: wrap;
@@ -159,6 +177,10 @@ select.input option {
 }
 
 @media (max-width: 639px) {
+  .form__actions {
+    width: 100%;
+  }
+
   .form__actions .btn {
     flex: 1 1 auto;
   }
