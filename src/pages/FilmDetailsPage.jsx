@@ -29,7 +29,12 @@ function FilmDetails({ id }) {
           title={introuvable ? 'Film introuvable' : 'Impossible d’afficher ce film'}
           error={error}
           onRetry={introuvable ? undefined : reload}
-        />
+        >
+          <Link to={ROUTES.films} className="btn btn--ghost">
+            <Icon name="arrow-left" size={18} />
+            Retour à la liste
+          </Link>
+        </ErrorMessage>
       </div>
     );
   }

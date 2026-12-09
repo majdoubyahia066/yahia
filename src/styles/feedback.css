@@ -59,6 +59,17 @@
   color: var(--color-text-muted);
 }
 
+.feedback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.feedback__actions:empty {
+  display: none;
+}
+
 .empty {
   padding: var(--space-6);
   border: 1px dashed var(--color-border-strong);

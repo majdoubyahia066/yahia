@@ -8,7 +8,7 @@ import { useFilm } from '../hooks/useFilm.js';
 import { useNotification } from '../hooks/useNotification.js';
 import { updateFilm } from '../services/filmService.js';
 import { filmVersValeurs } from '../utils/filmValues.js';
-import { filmUrl } from '../utils/routes.js';
+import { filmUrl, ROUTES } from '../utils/routes.js';
 
 function EditFilmPage() {
   const { id } = useParams();
@@ -36,7 +36,12 @@ function EditFilm({ id }) {
           title={introuvable ? 'Film introuvable' : 'Impossible de charger le film'}
           error={error}
           onRetry={introuvable ? undefined : reload}
-        />
+        >
+          <Link to={ROUTES.films} className="btn btn--ghost">
+            <Icon name="arrow-left" size={18} />
+            Retour à la liste
+          </Link>
+        </ErrorMessage>
       </div>
     );
   }

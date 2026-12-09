@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FormField from './FormField.jsx';
 import Icon from './Icon.jsx';
+import PosterPreview from './PosterPreview.jsx';
 import { valeursVersFilm } from '../utils/filmValues.js';
 import { GENRES } from '../utils/genres.js';
 import { ANNEE_MIN, anneeMax, CHAMPS, validerChamp, validerFilm } from '../utils/validation.js';
@@ -19,6 +20,7 @@ function FilmForm({ initialValues, onSubmit, submitLabel, submittingLabel, error
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [imageInvalide, setImageInvalide] = useState(null);
+  const [apercu, setApercu] = useState(initialValues.affiche.trim());
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
@@ -52,6 +54,7 @@ function FilmForm({ initialValues, onSubmit, submitLabel, submittingLabel, error
 
     if (name === 'affiche' && !message) {
       const url = value.trim();
+      setApercu(url);
       verifierImage(url).then((ok) => {
         if (!ok) setImageInvalide(url);
       });
@@ -178,9 +181,16 @@ function FilmForm({ initialValues, onSubmit, submitLabel, submittingLabel, error
 
       <fieldset className="form__section">
         <legend className="form__legend">Affiche</legend>
-        <FormField label="URL de l’affiche" {...fieldMeta('affiche')}>
-          <input {...fieldProps('affiche')} type="url" inputMode="url" placeholder="https://…" />
-        </FormField>
+        <div className="affiche-field">
+          <FormField label="URL de l’affiche" {...fieldMeta('affiche')}>
+            <input {...fieldProps('affiche')} type="url" inputMode="url" placeholder="https://…" />
+          </FormField>
+          <PosterPreview
+            url={apercu}
+            invalide={imageInvalide === apercu}
+            onError={setImageInvalide}
+          />
+        </div>
       </fieldset>
 
       <div className="form__footer">
