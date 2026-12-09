@@ -122,6 +122,13 @@ function FilmForm({ initialValues, onSubmit, submitLabel, submittingLabel, error
           <div>
             <p className="form-alert__title">{errorTitle}</p>
             <p>{submitError.message}</p>
+            {submitError.details?.length > 0 && (
+              <ul>
+                {submitError.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       )}

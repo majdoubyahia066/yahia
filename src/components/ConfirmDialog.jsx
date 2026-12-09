@@ -38,7 +38,9 @@ function ConfirmDialog({ title, message, confirmLabel, busy = false, error, onCo
       {error && (
         <p className="dialog__error" role="alert">
           <Icon name="alert" size={16} />
-          {error.message}
+          <span>
+            <strong>La suppression a échoué.</strong> {error.message}
+          </span>
         </p>
       )}
 
